@@ -19,13 +19,15 @@ export async function findNearbyLocationsController(req, res) {
         return await createLocation({
           externalId: loc.id,
           name: loc.name,
-          address: loc.address,
+          addressText: loc.address,
+          addressLatitude: loc.latitude,
+          addressLongitude: loc.longitude,
           distance: parseFloat(loc.distance),
           location: {
             type: "Point",
             coordinates: [
               loc.latitude,
-               loc.longitude
+              loc.longitude
             ]
           }
         });
@@ -44,6 +46,7 @@ export async function findNearbyLocationsController(req, res) {
     });
   }
 }
+
 
 
 

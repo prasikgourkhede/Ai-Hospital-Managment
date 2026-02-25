@@ -45,9 +45,7 @@ export async function loginUsercontroller(req,res){
     const {username,email,password} = req.body;
 
     const user = await findOneUser({
-        $or: [
-            {username},
-            {email}]
+        $or: [{username},{email}]
     })
     if(!user){
         return res.status(400).json({
@@ -66,10 +64,11 @@ export async function loginUsercontroller(req,res){
 
     return res.status(200).json({
         message: "User login successfully",
-        user:{
-            id:user._id,
-            username,
-            email,
-        }
+        user: {
+            id: user._id,
+            username: user.username,
+            email: user.email
+        },
+        token
     })
 }

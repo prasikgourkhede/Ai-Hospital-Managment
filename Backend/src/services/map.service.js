@@ -4,7 +4,7 @@ import config from "../config/config.js";
 
 const TOMTOM_API_KEY = config.TOMTOM_API_KEY; 
 const RADIUS_IN_METERS = 30000;
-const LIMIT = 12;
+const LIMIT = 5;
 
 export async function fetchNearbyLocations(latitude, longitude) {
 

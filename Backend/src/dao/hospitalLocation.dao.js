@@ -1,13 +1,14 @@
 import locationModel from "../model/hospitalLocation.js";
 
-
 export async function createLocation(data) {
   const {
     type,
     latitude,
     longitude,
     name,
-    address,
+    addressText,
+    addressLatitude,
+    addressLongitude,
     distance,
     externalId
   } = data;
@@ -21,24 +22,25 @@ export async function createLocation(data) {
       },
     },
     name,
-    address,
+    address: {
+      latitude: addressLatitude,
+      longitude: addressLongitude
+    },
+    addressText,
     distance,
     externalId
   });
 }
-
 
 // ✅ Find One Location
 export async function findOneLocation(query) {
   return await locationModel.findOne(query);
 }
 
-
 // ✅ Find Multiple Locations
 export async function findLocations(query) {
   return await locationModel.find(query);
 }
-
 
 // ✅ Update Location
 export async function updateLocation(query, updateData) {
@@ -48,7 +50,6 @@ export async function updateLocation(query, updateData) {
     { new: true }
   );
 }
-
 
 // ✅ Delete Location
 export async function deleteLocation(query) {

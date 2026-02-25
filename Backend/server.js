@@ -1,9 +1,16 @@
 import app from "./src/app.js";
 import connectDB from "./src/db/db.js";
+import {createServer} from "http"
+import setupSocket from "./src/socket/socket.js";
 
 
+
+const httpServer = createServer(app);
+
+
+setupSocket(httpServer)
 connectDB()
-app.listen(3000, ()=>{
+httpServer.listen(3000, ()=>{
     console.log("server is running on port 3000");
     
 })

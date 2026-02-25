@@ -15,7 +15,6 @@ router.post("/location",
 )
 
 router.post("/create-like", 
-    // authMiddleware,
     createLike
 )
 export default router;

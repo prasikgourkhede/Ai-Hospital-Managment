@@ -1,12 +1,10 @@
 import mongoose from "mongoose";
 
-
-
 const locationSchema = new mongoose.Schema({
     location: {
         type: {
             type: String,
-            enum: ['Point',"location.type' must be 'Point"], 
+            enum: ['Point', "location.type' must be 'Point"], 
             
         },
         coordinates: {
@@ -23,6 +21,14 @@ const locationSchema = new mongoose.Schema({
         trim: true
     },
     address: {
+        latitude: {
+            type: Number,
+        },
+        longitude: {
+            type: Number,
+        }
+    },
+    addressText: {
         type: String,
         trim: true
     },

@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { createChatbot, findChat } from "../dao/aiChatbot.dao.js";
 
-const GEMINI_API_KEY = "AIzaSyCmPcUUJGrAvNfu9_qgLfZ4ghOFc5XUgSA"; 
+const GEMINI_API_KEY = "AIzaSyDOOPGJJMGQgetzerW5sZqJ206wdmfow0Q"; 
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 export async function aiTextGeneration(text) {
@@ -53,13 +53,13 @@ export async function generateCaption(file) {
       model: "gemini-3-flash-preview",
       contents: contents,
       config:{
-          systemInstruction:`
-          You have to analyse the image and generate  a caption in simple text formate.
-          
-          You writing caption for instagram post.
-          the caption should be short and use simple words.
-          Use hashtags and emojis.
-          `
+        systemInstruction:`
+      You are a health assistant AI that analyzes medical-related images and describes possible health observations.
+      Provide a general explanation with simple basic care advice in easy language.
+      Do NOT give a final diagnosis or prescribe strong medicines; only suggest common medicines like paracetamol if appropriate.
+      Always advise consulting a qualified doctor and state that the response is for informational purposes only.
+      give result in 3-4 lines.
+      `
       }
 
   });

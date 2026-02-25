@@ -8,7 +8,7 @@ const router = express.Router();
 const upload = multer({storage : multer.memoryStorage()});
 
 
-router.post("/ai",
+router.post("/ai-symtomp",
     authMiddleware,
     analyzeDiseasController)
 

@@ -40,28 +40,34 @@ export async function analyzeDiseasController(req, res) {
 
   export async function imageAiController(req, res) {
     try {
-        const [ file, caption ] = await Promise.all([
-            uploadfile(req.file, uuidv4()),
-            generateCaption(req.file)
-        ])
-
-        const post = await createImageAi({
-            url: file.url,
-            caption,
-            user: req.user._id
-        })
-        
-
-        res.status(201).json({
-            message: "Post created successfully",
-            post:post,
-            caption
-        })
-
+      if (!req.file) {
+        return res.status(400).json({
+          message: "Image file required"
+        });
+      }
+  
+      const [file, caption] = await Promise.all([
+        uploadfile(req.file, uuidv4()),
+        generateCaption(req.file)
+      ]);
+  
+      const post = await createImageAi({
+        url: file.url,
+        caption,
+        user: req.user._id
+      });
+  
+      res.status(201).json({
+        message: "Post created successfully",
+        post,
+        caption
+      });
+  
     } catch (error) {
-        console.log(error)
+      console.error(error);
+      res.status(500).json({ message: "Internal server error" });
     }
-}
+  }
 
 
 
