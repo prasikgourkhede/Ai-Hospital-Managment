@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { createChatbot, findChat } from "../dao/aiChatbot.dao.js";
 
-const GEMINI_API_KEY = "AIzaSyDOOPGJJMGQgetzerW5sZqJ206wdmfow0Q"; 
+const GEMINI_API_KEY = "AIzaSyBISVENStytfHGeaENXRO_FHKWSa0LwaQM"; 
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 export async function aiTextGeneration(text) {
