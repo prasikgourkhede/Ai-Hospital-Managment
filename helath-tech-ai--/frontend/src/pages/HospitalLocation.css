@@ -1,0 +1,369 @@
+/* NewCard.css - Updated with home color scheme - No shadows/hover effects - Full images */
+
+:root {
+  --primary-blue: #00d2ff;
+  --deep-navy: #0a192f;
+  --accent-green: #64ffda;
+  --text-white: #e6f1ff;
+  --text-gray: #8892b0;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+.newcard-container {
+  min-height: 100vh;
+  background: var(--deep-navy);
+  padding: 20px;
+  position: relative;
+}
+
+.back-button {
+  position: sticky;
+  top: 20px;
+  left: 20px;
+  background: var(--glass-bg);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-white);
+  cursor: pointer;
+  z-index: 100;
+  margin-bottom: 20px;
+  /* Removed backdrop-filter */
+}
+
+.back-button:hover {
+  background: var(--accent-green);
+  color: var(--deep-navy);
+  border-color: var(--accent-green);
+}
+
+.newcard-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--deep-navy);
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 255, 218, 0.1);
+}
+
+/* Image Section - Full image without overlay gradient */
+.newcard-image-section {
+  width: 100%;
+  height: 600px;
+  position: relative;
+}
+
+.newcard-main-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* Removed gradient overlay, keeping title at bottom with solid background */
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--deep-navy);
+  padding: 0px 40px;
+}
+
+.newcard-title {
+  color: var(--text-white);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  max-width: 800px;
+}
+
+/* Details Section */
+.newcard-details-section {
+  padding: 40px;
+}
+
+.details-header {
+  margin-bottom: 30px;
+}
+
+.details-header h2 {
+  color: var(--text-white);
+  font-size: 1.8rem;
+  margin: 0;
+  position: relative;
+  display: inline-block;
+}
+
+.details-header h2:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-green));
+  border-radius: 2px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  background: var(--glass-bg);
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  border-radius: 15px;
+  /* Removed backdrop-filter */
+}
+
+.detail-icon {
+  font-size: 2rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.detail-content {
+  flex: 1;
+}
+
+.detail-content h4 {
+  color: var(--accent-green);
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.detail-content p {
+  color: var(--text-gray);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.detail-content p.clickable {
+  color: var(--primary-blue);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+.detail-content p.clickable:hover {
+  text-decoration-color: var(--primary-blue);
+  color: var(--accent-green);
+}
+
+.emergency-badge {
+  background: rgba(255, 107, 107, 0.2);
+  color: #ff6b6b !important;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+  border: 1px solid #ff6b6b;
+}
+
+/* Additional Information */
+.additional-info {
+  margin: 30px 0;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.1), rgba(100, 255, 218, 0.1));
+  border-radius: 15px;
+  color: var(--text-white);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+}
+
+.additional-info h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.3rem;
+  color: var(--primary-blue);
+}
+
+.additional-info p {
+  margin: 0;
+  line-height: 1.8;
+  opacity: 0.9;
+  color: var(--text-gray);
+}
+
+/* Specialties and Facilities */
+.specialties-section,
+.facilities-section {
+  margin: 30px 0;
+}
+
+.specialties-section h3,
+.facilities-section h3 {
+  color: var(--text-white);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.specialties-list,
+.facilities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.specialty-tag {
+  background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+  color: var(--deep-navy);
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.facility-tag {
+  background: var(--glass-bg);
+  color: var(--text-white);
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid rgba(100, 255, 218, 0.3);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid rgba(100, 255, 218, 0.2);
+}
+
+.direction-btn,
+.call-btn,
+.website-btn {
+  flex: 1;
+  min-width: 200px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  /* Removed backdrop-filter */
+  transition: none;
+}
+
+.direction-btn {
+  background: linear-gradient(135deg, var(--primary-blue), #00a8cc);
+  color: var(--deep-navy);
+}
+
+.direction-btn:hover {
+  background: linear-gradient(135deg, var(--accent-green), var(--primary-blue));
+}
+
+.call-btn {
+  background: linear-gradient(135deg, var(--accent-green), #4fd1c5);
+  color: var(--deep-navy);
+}
+
+.call-btn:hover {
+  background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+}
+
+.website-btn {
+  background: var(--glass-bg);
+  color: var(--text-white);
+  border: 1px solid var(--primary-blue);
+}
+
+.website-btn:hover {
+  background: var(--primary-blue);
+  color: var(--deep-navy);
+  border-color: var(--accent-green);
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  font-size: 1.2rem;
+  color: var(--primary-blue);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .newcard-image-section {
+    height: 300px;
+  }
+
+  .newcard-title {
+    font-size: 1.8rem;
+  }
+
+  .newcard-details-section {
+    padding: 20px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .direction-btn,
+  .call-btn,
+  .website-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .newcard-image-section {
+    height: 250px;
+  }
+
+  .newcard-title {
+    font-size: 1.5rem;
+  }
+
+  .back-button {
+    top: 10px;
+    left: 10px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.newcard-content {
+  animation: fadeIn 0.5s ease-out;
+}

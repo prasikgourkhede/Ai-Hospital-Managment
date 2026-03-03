@@ -1,0 +1,587 @@
+/* AiImage.css */
+:root {
+  --primary-blue: #00d2ff;
+  --deep-navy: #0a192f;
+  --accent-green: #64ffda;
+  --text-white: #e6f1ff;
+  --text-gray: #8892b0;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(100, 255, 218, 0.1);
+}
+
+.ai-health-container {
+  min-height: 100vh;
+  background: var(--deep-navy);
+  padding: 40px 50px;
+  color: var(--text-white);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  position: relative;
+}
+
+.hospital-ai-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  background: var(--deep-navy);
+}
+
+.ai-health-header {
+  text-align: center;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ai-health-header .clinic-badge {
+  display: inline-block;
+  color: var(--accent-green);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-left: 3px solid var(--primary-blue);
+  padding-left: 12px;
+  text-transform: uppercase;
+  order: 1;
+}
+
+.ai-health-header h1 {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  color: var(--text-white);
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+  order: 2;
+}
+
+.ai-health-header h1:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-green));
+  border-radius: 2px;
+}
+
+.ai-health-header p {
+  color: var(--text-gray);
+  font-size: 1.2rem;
+  font-weight: 400;
+  max-width: 600px;
+  margin: 25px auto 0;
+  order: 3;
+}
+
+.hospital-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.upload-section {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.results-wrapper {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+}
+
+/* Glass Lab Frame */
+.glass-lab-frame {
+  background: var(--deep-navy);
+  padding: 12px;
+  border-radius: 30px;
+  border: 1px solid var(--card-border);
+  height: 100%;
+}
+
+/* Upload Card Styling */
+.upload-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  background: var(--glass-bg);
+  transition: border-color 0.3s ease;
+  height: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-card:hover {
+  border-color: var(--primary-blue);
+}
+
+.scanner-container {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.scanner-line {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-blue), var(--accent-green), transparent);
+  z-index: 2;
+  animation: scanLoop 3s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes scanLoop {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.upload-area {
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  flex: 1;
+}
+
+.upload-placeholder {
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.7;
+  color: var(--accent-green);
+}
+
+.upload-placeholder h3 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.upload-placeholder p {
+  color: var(--text-gray);
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+.upload-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  background: linear-gradient(135deg, var(--primary-blue), #00a8cc);
+  border: none;
+  color: var(--deep-navy);
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid transparent;
+}
+
+.upload-btn:hover {
+  background: linear-gradient(135deg, var(--accent-green), var(--primary-blue));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+}
+
+.file-input {
+  display: none;
+}
+
+.image-preview {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.image-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  border: 2px solid var(--accent-green);
+}
+
+.clear-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  color: var(--text-white);
+  border: 1px solid var(--card-border);
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.clear-btn:hover {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+  transform: scale(1.1);
+}
+
+/* Analyze Button */
+.analyze-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  background: linear-gradient(135deg, var(--primary-blue), #00a8cc);
+  border: none;
+  border-radius: 12px;
+  color: var(--deep-navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 0.5px;
+}
+
+.analyze-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--accent-green), var(--primary-blue));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+}
+
+.analyze-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--glass-bg);
+  border-top-color: var(--accent-green);
+  border-right-color: var(--primary-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Diagnostic Card */
+.diagnostic-card {
+  background: var(--glass-bg);
+  padding: 35px;
+  border-radius: 30px;
+  border: 1px solid var(--card-border);
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.waiting-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.lab-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.lab-note { 
+  font-size: 0.85rem; 
+  color: var(--accent-green); 
+  font-weight: 600; 
+  letter-spacing: 1px;
+  background: var(--glass-bg);
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid var(--card-border);
+  display: inline-block;
+}
+
+/* DNA Loader Animation */
+.dna-loader {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.dna-loader .bar {
+  height: 4px;
+  width: 40px;
+  background: var(--glass-bg);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dna-loader .bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-green));
+  animation: barLoading 1.5s infinite;
+}
+
+@keyframes barLoading {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Results Styling */
+.results-header {
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--card-border);
+  padding-bottom: 15px;
+}
+
+.results-header h2 {
+  font-size: 1.8rem;
+  color: var(--text-white);
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.results-header h2:after {
+  content: '';
+  position: absolute;
+  bottom: -17px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-green));
+  border-radius: 2px;
+}
+
+.analysis-summary {
+  margin-bottom: 30px;
+  flex: 1;
+}
+
+.analysis-summary h3 {
+  font-size: 1.3rem;
+  color: var(--accent-green);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.analysis-summary p {
+  color: var(--text-gray);
+  line-height: 1.8;
+  font-size: 1rem;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.05), rgba(100, 255, 218, 0.05));
+  border-radius: 15px;
+  border: 1px solid var(--card-border);
+}
+
+/* Info Note */
+.info-note {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(255, 193, 7, 0.05);
+  border-radius: 15px;
+  border-left: 4px solid #ffc107;
+}
+
+.info-note p {
+  color: #ffc107;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Waiting Card Styling */
+.waiting-content {
+  text-align: center;
+  padding: 30px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.upload-icon-large {
+  font-size: 5rem;
+  margin-bottom: 25px;
+  color: var(--accent-green);
+  opacity: 0.7;
+}
+
+.waiting-content h3 {
+  font-size: 1.8rem;
+  color: var(--text-white);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.waiting-content p {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .hospital-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .ai-health-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .ai-health-header p {
+    font-size: 1.1rem;
+  }
+
+  .upload-section, .results-wrapper {
+    width: 100%;
+  }
+
+  .ai-health-container {
+    padding: 30px 20px;
+  }
+  
+  .upload-card,
+  .diagnostic-card {
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ai-health-header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .ai-health-header p {
+    font-size: 1rem;
+  }
+  
+  .upload-area {
+    min-height: 450px;
+  }
+  
+  .diagnostic-card {
+    padding: 25px;
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-health-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .ai-health-header p {
+    font-size: 0.95rem;
+  }
+  
+  .upload-area {
+    min-height: 400px;
+    padding: 20px;
+  }
+
+  .upload-card,
+  .diagnostic-card {
+    min-height: 400px;
+  }
+
+  .upload-icon-large {
+    font-size: 4rem;
+  }
+
+  .waiting-content h3 {
+    font-size: 1.5rem;
+  }
+  
+  .diagnostic-card {
+    padding: 20px;
+  }
+  
+  .results-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .analysis-summary p {
+    padding: 20px;
+    font-size: 0.95rem;
+  }
+  
+  .upload-btn {
+    padding: 12px 30px;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--glass-bg);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}
